@@ -1,0 +1,7 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { Shell } from '@/components/orbit/shell';
+import { CourseCard } from '@/components/orbit/course-card';
+import { courses, metadata } from '@/components/orbit/data';
+import { TrendingUp, Target, Clock } from 'lucide-react';
+export const Route = createFileRoute('/progress')({ head: () => metadata('Natijalarim', 'O‘rganish vaqtingiz, kurslar bo‘yicha o‘sish va namunaviy natijalar.'), component: Progress });
+function Progress(){ return <Shell><div className="page-heading"><div><h1>Har bir qadam — natija.</h1><p>O‘rganish yo‘lingiz · Namunaviy ko‘rsatkichlar</p></div><TrendingUp className="text-primary" /></div><div className="stats-grid"><div className="stat"><div className="stat-label">Umumiy o‘rganish<Clock /></div><div className="stat-value">12.5 <span>soat</span></div><p className="stat-note">Shu haftada +2.5 soat</p></div><div className="stat"><div className="stat-label">O‘rtacha natija<Target /></div><div className="stat-value">86 <span>/ 100</span></div><p className="stat-note">O‘tgan haftaga nisbatan +8 ball</p></div><div className="stat"><div className="stat-label">Yakunlangan darslar<TrendingUp /></div><div className="stat-value">28 <span>ta dars</span></div><p className="stat-note">O‘rganishda davom eting</p></div></div><div className="section-title"><h2>Kurslar bo‘yicha o‘sish</h2></div><div className="course-grid">{courses.map(c=><CourseCard key={c.id} course={c} />)}</div></Shell>; }

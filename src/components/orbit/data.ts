@@ -1,0 +1,7 @@
+export const courses = [
+  { id: 'math', category: 'Matematika', title: 'Algebra: yangi bosqich', lessons: 24, completed: 16, progress: 68, teacher: 'Aziz Karimov', initials: 'AK', art: 'x²', detail: '√16', tag: 'Davom etmoqda' },
+  { id: 'english', category: 'Ingliz tili', title: 'English for everyday life', lessons: 32, completed: 12, progress: 38, teacher: 'Sarah Wilson', initials: 'SW', art: 'Aa', detail: 'Hello!', tag: 'Davom etmoqda' },
+  { id: 'physics', category: 'Fizika', title: 'Fizika: olam qonunlari', lessons: 20, completed: 0, progress: 0, teacher: 'Malika Aliyeva', initials: 'MA', art: 'E=mc²', detail: 'F = ma', tag: 'Yangi kurs' },
+  { id: 'code', category: 'Dasturlash', title: 'Python: birinchi qadam', lessons: 28, completed: 0, progress: 0, teacher: 'Javohir Sobirov', initials: 'JS', art: '</>', detail: '{ }', tag: 'Yangi kurs' },
+];
+export const metadata = (title: string, description: string) => ({ meta: [{ title: `${title} · Orbit` }, { name: 'description', content: description }, { property: 'og:title', content: `${title} · Orbit` }, { property: 'og:description', content: description }, { property: 'og:type', content: 'website' }, { name: 'twitter:card', content: 'summary_large_image' }] });

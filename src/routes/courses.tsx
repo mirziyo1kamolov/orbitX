@@ -1,0 +1,8 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { useState } from 'react';
+import { Shell } from '@/components/orbit/shell';
+import { CourseCard } from '@/components/orbit/course-card';
+import { courses, metadata } from '@/components/orbit/data';
+import { Button } from '@/components/ui/button';
+export const Route = createFileRoute('/courses')({ validateSearch: (s: Record<string,unknown>): { q?: string } => ({ q: typeof s['q'] === 'string' ? s['q'] : '' }), head: () => metadata('Mening kurslarim', 'Matematika, ingliz tili, fizika va dasturlash kurslarini tanlang.'), component: Courses });
+function Courses() { const {q} = Route.useSearch(); const [query,setQuery] = useState(q ?? ''); const [filter,setFilter] = useState('Barchasi'); const filtered = courses.filter(c => (filter === 'Barchasi' || c.category === filter) && `${c.title} ${c.category}`.toLowerCase().includes(query.toLowerCase())); return <Shell search={query} onSearch={setQuery}><div className="page-heading"><div><h1>Mening kurslarim</h1><p>Yangi bilimlar uchun o‘z yo‘nalishingizni tanlang.</p></div><span className="text-muted-foreground text-xs">4 ta kurs</span></div><div className="filter-row">{['Barchasi','Matematika','Ingliz tili','Fizika','Dasturlash'].map(f => <Button key={f} variant={filter === f ? 'default' : 'secondary'} size="sm" onClick={() => setFilter(f)}>{f}</Button>)}</div><div className="course-grid">{filtered.map(c => <CourseCard key={c.id} course={c} />)}</div>{!filtered.length && <p className="text-muted-foreground py-12">Kurs topilmadi. Boshqa so‘z bilan qidiring.</p>}</Shell>; }
